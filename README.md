@@ -1,5 +1,7 @@
 # TFA.me for Home Assistant
 
+[English](README.md) | [Deutsch](README.de.md)
+
 ![TFA.me](custom_components/tfa_me/brand/logo.png)
 
 Local integration of TFA.me Wi-Fi weather stations and wireless sensors from TFA Dostmann. Measurement data is polled directly from the station on your local network every minute. No cloud account is required by the integration.
