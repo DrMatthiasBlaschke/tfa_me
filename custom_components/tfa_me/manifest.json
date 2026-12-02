@@ -1,19 +1,13 @@
 {
   "domain": "tfa_me",
   "name": "TFA.me station",
-  "categories": [
-    "sensors"
-  ],
-  "codeowners": [
-    "@DrMatthiasBlaschke"
-  ],
+  "categories": ["sensors"],
+  "codeowners": ["@DrMatthiasBlaschke"],
   "config_flow": true,
   "documentation": "https://github.com/DrMatthiasBlaschke/tfa_me#readme",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "requirements": [
-    "tfa-me-ha-local==1.0.11"
-  ],
-  "version": "1.0.0",
-  "issue_tracker": "https://github.com/DrMatthiasBlaschke/tfa_me/issues"
+  "issue_tracker": "https://github.com/DrMatthiasBlaschke/tfa_me/issues",
+  "requirements": ["tfa-me-ha-local==1.0.11"],
+  "version": "1.0.0"
 }
