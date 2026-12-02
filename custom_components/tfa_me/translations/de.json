@@ -1,0 +1,80 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Diese TFA.me-Station ist bereits eingerichtet."
+    },
+    "error": {
+      "cannot_connect": "Verbindung zur Station fehlgeschlagen.",
+      "invalid_ip_host": "Ungültige IP-Adresse oder Stations-ID.",
+      "invalid_response": "Ungültige Antwort der Station.",
+      "timeout_connect": "Zeitüberschreitung beim Verbindungsaufbau.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "IP-Adresse oder Stations-ID"
+        },
+        "data_description": {
+          "host": "Gib die IP-Adresse oder Stations-ID deiner TFA.me-Station ein."
+        },
+        "description": "Bitte gib die IP-Adresse oder Stations-ID deiner TFA.me-Station ein.\n- 9-stellige hexadezimale Stations-ID: 'XXX-XXX-XXX'\n- IP-Adresse anzeigen: Halte die Taste '+' am Gerät 5 Sekunden gedrückt.",
+        "title": "TFA.me-Station einrichten"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "lowbatt": {
+        "name": "Batteriestatus",
+        "state": {
+          "critical": "Kritisch",
+          "low": "Niedrig",
+          "missing": "Fehlt/entfernt",
+          "ok": "OK"
+        }
+      },
+      "rssi": {
+        "name": "RSSI"
+      },
+      "temperature_probe": {
+        "name": "Temperaturfühler"
+      },
+      "wind_direction": {
+        "name": "Windrichtung",
+        "state": {
+          "e": "O",
+          "ene": "ONO",
+          "ese": "OSO",
+          "n": "N",
+          "ne": "NO",
+          "nne": "NNO",
+          "nnw": "NNW",
+          "nw": "NW",
+          "s": "S",
+          "se": "SO",
+          "sse": "SSO",
+          "ssw": "SSW",
+          "sw": "SW",
+          "w": "W",
+          "wnw": "WNW",
+          "wsw": "WSW"
+        }
+      },
+      "wind_direction_deg": {
+        "name": "Windrichtung (Grad)"
+      },
+      "wind_gust": {
+        "name": "Windböe"
+      }
+    }
+  },
+  "exceptions": {
+    "connection_error": {
+      "message": "Verbindung zur Station fehlgeschlagen."
+    },
+    "invalid_response_error": {
+      "message": "Die Station hat ungültige Daten zurückgegeben."
+    }
+  }
+}
