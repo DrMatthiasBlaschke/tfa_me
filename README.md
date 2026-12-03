@@ -16,7 +16,7 @@ Local integration of TFA.me Wi-Fi weather stations and wireless sensors from TFA
 
 ## Installation
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=DrMatthiasBlaschke&repository=https%3A%2F%2Fgithub.com%2FDrMatthiasBlaschke%2Ftfa_me&category=Integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=DrMatthiasBlaschke&repository=tfa_me&category=integration)
 
 Requires Home Assistant 2026.12.0 or later (minimum target; older releases have not been verified).
 

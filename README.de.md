@@ -16,7 +16,7 @@ Lokale Integration der TFA.me-WLAN-Wetterstationen und Funksensoren von TFA Dost
 
 ## Installation
 
-[![TFA.me im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=DrMatthiasBlaschke&repository=https%3A%2F%2Fgithub.com%2FDrMatthiasBlaschke%2Ftfa_me&category=Integration)
+[![TFA.me im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=DrMatthiasBlaschke&repository=tfa_me&category=integration)
 
 Erfordert Home Assistant 2026.12.0 oder neuer (vorgesehene Mindestversion; ältere Versionen wurden nicht überprüft).
 
