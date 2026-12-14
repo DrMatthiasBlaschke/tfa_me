@@ -269,7 +269,11 @@ Home Assistant automatically generates entity IDs based on device and entity nam
 - `Measurement `: The measurement descriptor.
 
 
-The following entity IDs are typical examples. Actual entity IDs may differ depending on Home Assistant's automatic naming and existing entities.
+The following entity IDs are typical examples for an English-language system. Actual entity IDs may differ depending on Home Assistant's automatic naming and existing entities.
+
+**Note:** When creating new entities, Home Assistant generates entity IDs based on the system language and the configured entity ID format. For example, a humidity sensor may have the suffix `_humidity` on an English system or `_luftfeuchtigkeit` on a German system.
+
+Existing entity IDs are normally retained when updating the integration or changing the system language. The internal unique IDs used by the TFA.me integration are language-independent.
 
 **Example 1:** A temperature/humidity sensor with ID `A01-234-567` received by station `017-654-321`.
 

@@ -223,7 +223,11 @@ Home Assistant erzeugt Entitäts-IDs automatisch anhand der Geräte- und Entitä
 - `Station-ID`: Seriennummer der empfangenden Station `yyyyyyyyy`.
 - `Measurement`: Bezeichnung der Messgröße.
 
-Die folgenden Entitäts-IDs sind typische Beispiele. Tatsächliche IDs können abhängig von der automatischen Namensvergabe und vorhandenen Entitäten abweichen.
+Die folgenden Entitäts-IDs sind typische Beispiele für ein englischsprachiges System. Tatsächliche IDs können abhängig von der automatischen Namensvergabe und vorhandenen Entitäten abweichen.
+
+**Hinweis:** Beim Anlegen neuer Entitäten erzeugt Home Assistant die Entitäts-IDs anhand der Systemsprache und des eingestellten Entitäts-ID-Formats. Ein Luftfeuchtigkeitssensor kann beispielsweise auf einem englischsprachigen System die Endung `_humidity` und auf einem deutschsprachigen System die Endung `_luftfeuchtigkeit` besitzen.
+
+Bestehende Entitäts-IDs bleiben bei einer Aktualisierung der Integration oder einer Änderung der Systemsprache normalerweise erhalten. Die internen Unique-IDs der TFA.me-Integration sind sprachunabhängig.
 
 **Beispiel 1:** Ein Temperatur-/Luftfeuchtigkeitssensor mit ID `A01-234-567` empfangen von Station `017-654-321`.
 
