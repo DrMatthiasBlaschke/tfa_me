@@ -1,0 +1,52 @@
+# serializer version: 1
+# name: test_tfa_me_binary_sensor_entities_snapshot[binary_sensor.tfa_me_a7f_c0e_55b_05b3e4e44_water_contact-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('tfa_me', 'a7fc0e55b_05b3e4e44')]>,
+    'disabled_by': None,
+    'domain': 'binary_sensor',
+    'entity_category': None,
+    'entity_id': 'binary_sensor.tfa_me_a7f_c0e_55b_05b3e4e44_water_contact',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Water contact',
+    'options': dict({
+    }),
+    'original_device_class': <BinarySensorDeviceClass.MOISTURE: 'moisture'>,
+    'original_icon': None,
+    'original_name': 'Water contact',
+    'platform': 'tfa_me',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'water_contact',
+    'unique_id': '05b3e4e44_a7fc0e55b_water_contact',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_tfa_me_binary_sensor_entities_snapshot[binary_sensor.tfa_me_a7f_c0e_55b_05b3e4e44_water_contact-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'moisture',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'TFA.me A7F-C0E-55B (05B3E4E44) Water contact',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.tfa_me_a7f_c0e_55b_05b3e4e44_water_contact',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---

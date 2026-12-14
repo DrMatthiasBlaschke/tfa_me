@@ -8,6 +8,14 @@ pytest tests/components/tfa_me/ -v --cov=homeassistant.components.tfa_me --cov-r
 
 The existing Core fork remains the development and test environment. The Marketplace repository contains the distribution files. Both validation workflows run after upload to GitHub.
 
-Before publishing: confirm license and branding rights, verify minimum HA version with a real installation, create release tag `1.0.0` matching the manifest, enable issues, add repository description and topics (e.g. `home-assistant`, `hacs`, `tfa-me`), and verify both workflows.
+## Release checklist
 
-The supplied sources did not include a license file. The Apache 2.0 text is included as a proposed license consistent with Home Assistant Core; confirm applicability and any additional copyright notices before publishing.
+- Run the Core tests, snapshots, Ruff, Mypy and Hassfest.
+- Publish any required library update to PyPI (v1.1.0 requires `tfa-me-ha-local==1.0.12`).
+- Copy the tested integration files and tests; preserve the Marketplace manifest fields, branding and workflows. Use compiled English translations and update German translations.
+- Test an upgrade and a fresh setup on Home Assistant 2026.12.0, including Zeroconf and A7. Verify existing entity IDs and configuration remain intact.
+- Commit and push normally; do not rewrite branch history.
+- Require both HACS and Hassfest GitHub workflows to pass before publishing.
+- Publish a stable GitHub release tagged `v1.1.0`, matching manifest version `1.1.0`, and verify the Marketplace update.
+
+The existing license and branding are retained. Confirm rights if not already done.

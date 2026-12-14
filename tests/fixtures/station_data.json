@@ -101,6 +101,17 @@
         "lowbatt": { "value": "0", "unit": "" },
         "rain": { "value": "7.4", "unit": "mm" }
       }
+    },
+    {
+      "sensor_id": "a7fc0e55b",
+      "name": "A7FC0E55B",
+      "timestamp": "2025-11-26T15:10:42Z",
+      "ts": "1764169842",
+      "measurements": {
+        "rssi": { "value": "228", "unit": "" },
+        "lowbatt": { "value": "0", "unit": "" },
+        "water_contact": { "value": "0", "unit": "" }
+      }
     }
   ]
 }

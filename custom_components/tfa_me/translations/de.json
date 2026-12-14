@@ -1,7 +1,8 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Diese TFA.me-Station ist bereits eingerichtet."
+      "already_configured": "Diese TFA.me-Station ist bereits eingerichtet.",
+      "invalid_discovery_info": "Die erkannte Station hat eine ungültige Stations-ID zurückgegeben."
     },
     "error": {
       "cannot_connect": "Verbindung zur Station fehlgeschlagen.",
@@ -10,6 +11,7 @@
       "timeout_connect": "Zeitüberschreitung beim Verbindungsaufbau.",
       "unknown": "Unerwarteter Fehler."
     },
+    "flow_title": "{name}",
     "step": {
       "user": {
         "data": {
@@ -24,6 +26,11 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "water_contact": {
+        "name": "Wasserkontakt"
+      }
+    },
     "sensor": {
       "lowbatt": {
         "name": "Batteriestatus",

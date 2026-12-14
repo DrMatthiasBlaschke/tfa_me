@@ -21,12 +21,10 @@ from homeassistant.const import (
     UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import CLOCK_SKEW_ALLOWANCE, DOMAIN
 from .coordinator import TFAmeConfigEntry, TFAmeUpdateCoordinator
+from .entity import TFAmeEntity, extract_sensor_id
 from .helper import TFAmeBatteryState, TFAmeWindDirection, battery_state, wind_direction
 
 PARALLEL_UPDATES = 0
@@ -162,12 +160,6 @@ TFA_ME_ENTITY_DESCRIPTIONS: dict[str, TFAmeSensorEntityDescription] = {
 }
 
 
-def extract_sensor_id(unique_id: str) -> str:
-    """Parse TFA.me library unique ID to get sensor ID."""
-    _, sensor_id, _ = unique_id.split("_", 2)
-    return sensor_id
-
-
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: TFAmeConfigEntry,
@@ -216,12 +208,11 @@ async def async_setup_entry(
     entry.async_on_unload(coordinator.async_add_listener(async_add_new_entities))
 
 
-class TFAmeSensorEntity(CoordinatorEntity[TFAmeUpdateCoordinator], SensorEntity):
+class TFAmeSensorEntity(TFAmeEntity, SensorEntity):
     """TFA.me sensor entity, represents in HA a single measurement value of a sensor."""
 
     # Narrow the type of entity_description for this entity class
     entity_description: TFAmeSensorEntityDescription
-    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -232,66 +223,8 @@ class TFAmeSensorEntity(CoordinatorEntity[TFAmeUpdateCoordinator], SensorEntity)
     ) -> None:
         """Initialize sensor entity."""
 
-        super().__init__(coordinator)
-
-        self._attr_unique_id = unique_id
-        self.uid: str = unique_id
+        super().__init__(coordinator, sensor_id, unique_id)
         self.entity_description = description
-        self.gateway_id = self.coordinator.data.gateway_id
-        self.sensor_id = sensor_id
-
-        ids_str = f"{sensor_id}_{self.gateway_id}"
-
-        if sensor_id == self.gateway_id:
-            # Station measurements belong to the registered station device.
-            self._attr_device_info = DeviceInfo(
-                identifiers={(DOMAIN, ids_str)},
-            )
-        else:
-            # External radio sensors are connected via the station.
-            self._attr_device_info = DeviceInfo(
-                identifiers={(DOMAIN, ids_str)},
-                name=self.format_string_tfa_id(self.sensor_id, self.gateway_id),
-                manufacturer="TFA/Dostmann",
-                model=self.coordinator.get_device_description(sensor_id),
-                serial_number=self.format_string_tfa_id_only(sensor_id),
-                via_device_id=coordinator.gateway_device_id,
-            )
-
-        # ids_str = f"{sensor_id}_{self.gateway_id}"
-        # self._attr_device_info = DeviceInfo(
-        #    identifiers={(DOMAIN, ids_str)},
-        #    name=self.format_string_tfa_id(self.sensor_id, self.gateway_id),
-        #    manufacturer="TFA/Dostmann",
-        #    model=self.coordinator.get_device_description(sensor_id),
-        # )
-
-        # Depending on station or sensor add additional information
-        # hex_value = int(sensor_id[:2], 16)  # This is the device type
-        # if hex_value < 160:
-        # Station: add URL to station main menu, SW version & serial
-        #    self._attr_device_info["configuration_url"] = (
-        #        f"http://{coordinator.host}/ha_menu"
-        #    )
-        #    self._attr_device_info["sw_version"] = self.coordinator.data.gateway_sw
-        #    self._attr_device_info["serial_number"] = self.format_string_tfa_id_only(
-        #        self.gateway_id
-        #    )
-        # else:  # Sensor: add serial
-        #    self._attr_device_info["serial_number"] = self.format_string_tfa_id_only(
-        #        self.sensor_id
-        #    )
-
-    def format_string_tfa_id(self, serial: str, gateway_id: str) -> str:
-        """Format a TFA.me serial number including the gateway ID."""
-        return (
-            f"TFA.me {serial[:3].upper()}-{serial[3:6].upper()}-"
-            f"{serial[6:].upper()} ({gateway_id.upper()})"
-        )
-
-    def format_string_tfa_id_only(self, serial: str) -> str:
-        """Format a TFA.me serial number."""
-        return f"{serial[:3].upper()}-{serial[3:6].upper()}-{serial[6:].upper()}"
 
     @property
     @override
@@ -309,24 +242,3 @@ class TFAmeSensorEntity(CoordinatorEntity[TFAmeUpdateCoordinator], SensorEntity)
             return desc.value_fn(self, data)
 
         return data.get("value")
-
-    @property
-    @override
-    def available(self) -> bool:
-        """Return whether the entity is available."""
-        if not super().available:
-            return False
-
-        if (data := self.coordinator.data.entities.get(self.uid)) is None:
-            return False
-
-        return self._is_measurement_fresh(data)
-
-    def _is_measurement_fresh(self, data: dict[str, Any]) -> bool:
-        """Return whether the measurement is still fresh."""
-        last_update_ts = int(data["ts"])
-        station_now_ts = self.coordinator.data.ts_now
-        timeout = self.coordinator.get_device_timeout(self.sensor_id)
-        age = station_now_ts - last_update_ts
-
-        return -CLOCK_SKEW_ALLOWANCE <= age <= timeout

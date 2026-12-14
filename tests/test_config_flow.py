@@ -15,10 +15,11 @@ from tfa_me_ha_local.client import (
 )
 
 from homeassistant.components.tfa_me.const import DOMAIN
-from homeassistant.config_entries import SOURCE_USER
+from homeassistant.config_entries import SOURCE_USER, SOURCE_ZEROCONF
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .conftest import STATION_DATA_JSON
 
@@ -229,3 +230,103 @@ async def test_user_station_id(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["result"].unique_id == "05b3e4e44"
     assert result["data"] == {CONF_HOST: "tfa-me-05b-3e4-e44.local"}
+
+
+@pytest.mark.parametrize(
+    ("address", "expected_host"),
+    [
+        ("192.168.1.42", "192.168.1.42"),
+        ("05B-3E4-E44", "tfa-me-05b-3e4-e44.local"),
+    ],
+)
+async def test_zeroconf_discovery(
+    hass: HomeAssistant,
+    mock_tfa_me_client: AsyncMock,
+    zeroconf_discovery_info: ZeroconfServiceInfo,
+    address: str,
+    expected_host: str,
+) -> None:
+    """Test setup of a station discovered via Zeroconf."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_ZEROCONF},
+        data=zeroconf_discovery_info,
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+
+    # Discovery must not connect to the station before confirmation.
+    mock_tfa_me_client.assert_not_awaited()
+
+    with patch(
+        "homeassistant.components.tfa_me.async_setup_entry",
+        return_value=True,
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            user_input={CONF_HOST: address},
+        )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "TFA.me Station '05B3E4E44'"
+    assert result["result"].unique_id == "05b3e4e44"
+    assert result["data"] == {CONF_HOST: expected_host}
+
+    mock_tfa_me_client.assert_awaited_once()
+
+
+async def test_zeroconf_already_configured(
+    hass: HomeAssistant,
+    tfa_me_config_entry: MockConfigEntry,
+    mock_tfa_me_client: AsyncMock,
+    zeroconf_discovery_info: ZeroconfServiceInfo,
+) -> None:
+    """Test discovery of an already configured station."""
+    hass.config_entries.async_update_entry(
+        tfa_me_config_entry,
+        unique_id="05b3e4e44",
+    )
+
+    old_host = tfa_me_config_entry.data[CONF_HOST]
+    assert old_host != zeroconf_discovery_info.host
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_ZEROCONF},
+        data=zeroconf_discovery_info,
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert tfa_me_config_entry.data[CONF_HOST] == old_host
+
+    mock_tfa_me_client.assert_not_awaited()
+
+
+@pytest.mark.parametrize(
+    "station_id",
+    [None, "", "123", "INVALIDID"],
+)
+async def test_zeroconf_invalid_station_id(
+    hass: HomeAssistant,
+    mock_tfa_me_client: AsyncMock,
+    zeroconf_discovery_info: ZeroconfServiceInfo,
+    station_id: str | None,
+) -> None:
+    """Test discovery with a missing or invalid station ID."""
+    if station_id is None:
+        zeroconf_discovery_info.properties.pop("id")
+    else:
+        zeroconf_discovery_info.properties["id"] = station_id
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_ZEROCONF},
+        data=zeroconf_discovery_info,
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "invalid_discovery_info"
+
+    mock_tfa_me_client.assert_not_awaited()

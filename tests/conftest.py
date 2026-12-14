@@ -1,6 +1,7 @@
 """Test the TFA.me integration: conftest.py."""
 
 from collections.abc import Generator
+from ipaddress import ip_address
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -9,6 +10,7 @@ from pytest_homeassistant.common import MockConfigEntry, load_json_object_fixtur
 from homeassistant.components.tfa_me.const import DOMAIN
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 
 @pytest.fixture
@@ -37,3 +39,23 @@ def mock_tfa_me_client() -> Generator[AsyncMock]:
 
 # Original JSON data from a TFA.me station for snapshot testing
 STATION_DATA_JSON = load_json_object_fixture("station_data.json", DOMAIN)
+
+
+@pytest.fixture
+def zeroconf_discovery_info() -> ZeroconfServiceInfo:
+    """Return Zeroconf discovery information for a TFA.me station."""
+    return ZeroconfServiceInfo(
+        ip_address=ip_address("192.168.1.42"),
+        ip_addresses=[ip_address("192.168.1.42")],
+        hostname="tfa-me-05b-3e4-e44.local.",
+        name="tfa-me-05b-3e4-e44._tfa_me._tcp.local.",
+        port=80,
+        type="_tfa_me._tcp.local.",
+        properties={
+            "api": "local",
+            "fw": "6.1158",
+            "manufacturer": "TFA/Dostmann",
+            "model": "TFA.me station type 05",
+            "id": "05B3E4E44",
+        },
+    )

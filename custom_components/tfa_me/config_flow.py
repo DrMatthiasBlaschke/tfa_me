@@ -16,6 +16,7 @@ from tfa_me_ha_local.validators import TFAmeValidator
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .const import DEFAULT_STATION_NAME, DOMAIN, VALID_JSON_MEASUREMENT_KEYS
 from .helper import user_input_to_tfa_host
@@ -35,6 +36,36 @@ class TFAmeConfigFlow(ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
     MINOR_VERSION = 1
+
+    _discovered_host_or_id: str = ""
+
+    @override
+    async def async_step_zeroconf(
+        self, discovery_info: ZeroconfServiceInfo
+    ) -> ConfigFlowResult:
+        """Discover TFA.me stations via Zeroconf."""
+        station_id = (discovery_info.properties.get("id") or "").strip().lower()
+        formatted_station_id = (
+            f"{station_id[:3].upper()}-"
+            f"{station_id[3:6].upper()}-"
+            f"{station_id[6:].upper()}"
+        )
+
+        if len(station_id) != 9 or not TFAmeValidator().is_valid_ip_or_tfa_me(
+            formatted_station_id
+        ):
+            return self.async_abort(reason="invalid_discovery_info")
+
+        await self.async_set_unique_id(station_id)
+        self._abort_if_unique_id_configured()
+
+        self.context["title_placeholders"] = {
+            "name": f"{DEFAULT_STATION_NAME} {formatted_station_id}",
+        }
+
+        self._discovered_host_or_id = f"{discovery_info.host} or {formatted_station_id}"
+
+        return await self.async_step_user()
 
     @override
     async def async_step_user(
@@ -90,6 +121,11 @@ class TFAmeConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=STEP_USER_DATA_SCHEMA,
+            data_schema=self.add_suggested_values_to_schema(
+                STEP_USER_DATA_SCHEMA,
+                user_input
+                if user_input is not None
+                else {CONF_HOST: self._discovered_host_or_id},
+            ),
             errors=errors,
         )

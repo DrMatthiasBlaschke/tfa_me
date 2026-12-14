@@ -19,6 +19,7 @@ from homeassistant.components.tfa_me.const import DOMAIN, LOCAL_POLL_INTERVAL
 from homeassistant.const import (
     ATTR_UNIT_OF_MEASUREMENT,
     STATE_UNAVAILABLE,
+    Platform,
     UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant
@@ -39,9 +40,15 @@ async def test_tfa_me_sensor_entities_snapshot(
     freezer.move_to("2025-11-26 15:12:00+00:00")
     entry = tfa_me_config_entry
 
-    with patch(
-        "homeassistant.components.tfa_me.coordinator.TFAmeClient.async_get_sensors",
-        new=AsyncMock(return_value=STATION_DATA_JSON),
+    with (
+        patch(
+            "homeassistant.components.tfa_me.PLATFORMS",
+            [Platform.SENSOR],
+        ),
+        patch(
+            "homeassistant.components.tfa_me.coordinator.TFAmeClient.async_get_sensors",
+            new=AsyncMock(return_value=STATION_DATA_JSON),
+        ),
     ):
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()

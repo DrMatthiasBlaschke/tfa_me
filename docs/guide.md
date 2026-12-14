@@ -1,11 +1,13 @@
 # TFA.me — User guide
 
+[English](guide.md) | [Deutsch](guide.de.md)
+
 The **TFA.me integration** is used to integrate the **TFA.me** devices (Wi-Fi weather stations & measuring sensors) of [TFA Dostmann](https://www.tfa-dostmann.de/en/). The **TFA.me system** offers multi-day weather forecasts and precise monitoring of local measurements in combination with a powerful online platform.
 
 
 ## How it works
 
-Most **TFA.me stations** measure temperature and humidity internally, and depending on the model, other measurement data as well. Each station also has a 868 MHz radio receiver that can receive external sensors such as temperature, humidity, wind and rain sensors. 
+Most **TFA.me stations** measure temperature and humidity internally, and depending on the model, other measurement data as well. Each station also has a 868 MHz radio receiver that can receive external sensors such as temperature, humidity, wind, rain and water sensors. 
 
 The internal and external measurement values ​​are partially displayed on the station's display and also transferred to the [**TFA.me cloud**](https://go.tfa.me). When measured values ​​are received station will add the current time stamp (UTC) and the 868 MHz RSSI (Radio Signal Strength Indicator) value to the data set. 
 
@@ -64,6 +66,8 @@ All 868 MHz sensors transmit cyclic the following measurement values in a data s
 - [ID A5](https://www.tfa-dostmann.de/en/product/pool-transmitter-tfa-me-id-a5-pool-30-3907/) (Temperature (Pool) (TX=5))
 - [ID A6](https://www.tfa-dostmann.de/en/product/professional-temperature-humidity-transmitter-id-a6-30-3906/) (Temperature, Humidity (TX=1))
 
+
+- ID A7 (Water contact (TX=120); also transmits immediately when the contact changes from dry to wet or wet to dry.)
 
 (**TX**: Transmission interval in minutes)
 
@@ -177,6 +181,8 @@ Follow the [installation instructions](../README.md#installation) before adding 
 <details>
 <summary>4. Add the TFA.me integration to your Home Assistant</summary>
 
+
+After installing the integration and restarting Home Assistant, stations advertising the Zeroconf service `_tfa_me._tcp.local.` can appear under **Settings > Devices & services > Discovered**. Select **Add**. The input field contains both the detected IP address and the station ID separated by `or`. Delete the unwanted value and the separator before submitting. If discovery is unavailable, add TFA.me manually using **Add integration**. Already configured stations are not offered again; discovery does not change the stored host.
 
 Please follow the configuration flow and make some basic setting.
 
@@ -330,6 +336,7 @@ The measurement names listed below describe the supported sensor values and shou
 - ID A4: `temperature`, `humidity`, `temperature_probe`, `rssi`, `lowbatt`
 - ID A5: `temperature`, `rssi`, `lowbatt`
 - ID A6: `temperature`, `humidity`, `rssi`, `lowbatt`
+- ID A7: `water_contact` (binary sensor), `rssi`, `lowbatt`
 
 </details>
  
@@ -345,6 +352,7 @@ Native measurement units are metric. Home Assistant may convert them for display
 - `barometric_pressure` in **hPa**: Barometric pressure
 - `co2` in **ppm**: Carbon dioxide concentration
 - `rain` in **mm**: Rain fall (absolute value)
+- `water_contact`: Moisture binary sensor, dry (`off`) or wet (`on`). The A7 transmits every 120 minutes and immediately on either state change. Home Assistant polls every minute, so changes may take up to about one minute to appear. The contact becomes unavailable when its last measurement is older than 14,430 seconds (240 minutes and 30 seconds).
 - `rssi` is **unitless signal-strength scale**: Values<br>Theoretical range: 0 (bad) ... 255 (very good)<br>Practical range: 80 (bad) ... 230 (very good)
 - `lowbatt`: Battery status sensor with the following states:
   - `ok`: Battery level is good.

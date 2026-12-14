@@ -2013,6 +2013,126 @@
     'state': '23.9',
   })
 # ---
+# name: test_tfa_me_sensor_entities_snapshot[sensor.tfa_me_a7f_c0e_55b_05b3e4e44_battery_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        <TFAmeBatteryState.OK: 'ok'>,
+        <TFAmeBatteryState.LOW: 'low'>,
+        <TFAmeBatteryState.CRITICAL: 'critical'>,
+        <TFAmeBatteryState.MISSING: 'missing'>,
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('tfa_me', 'a7fc0e55b_05b3e4e44')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.tfa_me_a7f_c0e_55b_05b3e4e44_battery_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Battery status',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'Battery status',
+    'platform': 'tfa_me',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'lowbatt',
+    'unique_id': '05b3e4e44_a7fc0e55b_lowbatt',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_tfa_me_sensor_entities_snapshot[sensor.tfa_me_a7f_c0e_55b_05b3e4e44_battery_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'TFA.me A7F-C0E-55B (05B3E4E44) Battery status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        <TFAmeBatteryState.OK: 'ok'>,
+        <TFAmeBatteryState.LOW: 'low'>,
+        <TFAmeBatteryState.CRITICAL: 'critical'>,
+        <TFAmeBatteryState.MISSING: 'missing'>,
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.tfa_me_a7f_c0e_55b_05b3e4e44_battery_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'ok',
+  })
+# ---
+# name: test_tfa_me_sensor_entities_snapshot[sensor.tfa_me_a7f_c0e_55b_05b3e4e44_rssi-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('tfa_me', 'a7fc0e55b_05b3e4e44')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+    'entity_id': 'sensor.tfa_me_a7f_c0e_55b_05b3e4e44_rssi',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'RSSI',
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'RSSI',
+    'platform': 'tfa_me',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'rssi',
+    'unique_id': '05b3e4e44_a7fc0e55b_rssi',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_tfa_me_sensor_entities_snapshot[sensor.tfa_me_a7f_c0e_55b_05b3e4e44_rssi-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'TFA.me A7F-C0E-55B (05B3E4E44) RSSI',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.tfa_me_a7f_c0e_55b_05b3e4e44_rssi',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '228',
+  })
+# ---
 # name: test_tfa_me_sensor_entities_snapshot[sensor.tfa_me_bb1_234_567_05b3e4e44_battery_status-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([

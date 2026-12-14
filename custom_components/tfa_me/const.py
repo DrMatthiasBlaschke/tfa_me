@@ -19,4 +19,5 @@ VALID_JSON_MEASUREMENT_KEYS = [
     "wind_speed",
     "wind_gust",
     "rain",
+    "water_contact",
 ]
